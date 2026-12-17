@@ -1,0 +1,679 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SQL in 10 Days - Complete SQL learning notes and resources.">
+    <title>SQL Notes | Let's Code It Mayuresh</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg: #080d18;
+            --surface: #101827;
+            --surface-light: #172337;
+            --border: rgba(148, 163, 184, 0.14);
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --blue: #3b82f6;
+            --blue-light: #60a5fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            padding: 17px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            background: rgba(8, 13, 24, 0.88);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 1.15rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: var(--blue-light);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 0.85rem;
+            transition: 0.25s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--blue-light);
+        }
+
+        .back-btn {
+            padding: 9px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text) !important;
+        }
+
+        .back-btn:hover {
+            background: var(--surface-light);
+        }
+
+        /* GENERAL */
+
+        .container {
+            width: 84%;
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .section {
+            padding: 85px 0;
+            scroll-margin-top: 85px;
+        }
+
+        .section-heading {
+            margin-bottom: 35px;
+        }
+
+        .section-label {
+            color: var(--blue-light);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-heading h2 {
+            margin-top: 8px;
+            font-size: clamp(1.7rem, 4vw, 2.4rem);
+            font-weight: 700;
+        }
+
+        .section-heading p {
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 440px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+            background:
+                radial-gradient(ellipse at 80% 20%, rgba(37, 99, 235, 0.17), transparent 42%),
+                radial-gradient(ellipse at 10% 90%, rgba(59, 130, 246, 0.10), transparent 40%);
+        }
+
+        .hero-content {
+            padding: 85px 0;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 14px;
+            margin-bottom: 22px;
+            border: 1px solid rgba(96, 165, 250, 0.25);
+            border-radius: 50px;
+            color: var(--blue-light);
+            background: rgba(59, 130, 246, 0.09);
+            font-size: 0.78rem;
+        }
+
+        .hero h1 {
+            max-width: 750px;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 1.15;
+            font-weight: 800;
+            letter-spacing: -2px;
+        }
+
+        .hero h1 span {
+            color: var(--blue-light);
+        }
+
+        .hero p {
+            max-width: 620px;
+            margin-top: 22px;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+            margin-top: 30px;
+        }
+
+        .primary-btn,
+        .secondary-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 12px 20px;
+            border-radius: 9px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: 0.25s ease;
+        }
+
+        .primary-btn {
+            background: var(--blue);
+            color: white;
+        }
+
+        .primary-btn:hover {
+            background: #2563eb;
+            transform: translateY(-3px);
+        }
+
+        .secondary-btn {
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .secondary-btn:hover {
+            background: var(--surface-light);
+        }
+
+        /* OVERVIEW */
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .overview-card {
+            padding: 25px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+        }
+
+        .overview-card i {
+            color: var(--blue-light);
+            font-size: 1.35rem;
+            margin-bottom: 15px;
+        }
+
+        .overview-card h3 {
+            font-size: 1rem;
+            margin-bottom: 7px;
+        }
+
+        .overview-card p {
+            color: var(--muted);
+            font-size: 0.82rem;
+        }
+
+        /* NOTES GRID */
+
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .note-card {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 25px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            transition: 0.3s ease;
+        }
+
+        .note-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(96, 165, 250, 0.5);
+            background: var(--surface-light);
+        }
+
+        .day-label {
+            color: var(--blue-light);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+        }
+
+        .note-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            margin: 20px 0 15px;
+            border-radius: 13px;
+            color: #93c5fd;
+            background: rgba(59, 130, 246, 0.13);
+            font-size: 1.2rem;
+        }
+
+        .note-card h3 {
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .note-card p {
+            flex-grow: 1;
+            color: var(--muted);
+            font-size: 0.82rem;
+            line-height: 1.8;
+            margin-bottom: 23px;
+        }
+
+        .download-btn {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 9px;
+            padding: 11px 15px;
+            background: rgba(37, 99, 235, 0.14);
+            border: 1px solid rgba(59, 130, 246, 0.28);
+            border-radius: 9px;
+            color: var(--blue-light);
+            font-size: 0.82rem;
+            font-weight: 500;
+            transition: 0.25s ease;
+        }
+
+        .download-btn:hover {
+            background: var(--blue);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* BONUS RESOURCES */
+
+        .bonus-section {
+            background: rgba(16, 24, 39, 0.45);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .featured-card {
+            border-color: rgba(96, 165, 250, 0.35);
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 30px 8%;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.8rem;
+        }
+
+        footer span {
+            color: var(--blue-light);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1000px) {
+            .notes-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .container {
+                width: 88%;
+            }
+
+            .navbar {
+                padding: 16px 6%;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 14px;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: flex-start;
+                gap: 12px 20px;
+            }
+
+            .nav-links a {
+                font-size: 0.78rem;
+            }
+
+            .container {
+                width: 88%;
+            }
+
+            .hero-content {
+                padding: 65px 0;
+            }
+
+            .hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .notes-grid,
+            .overview-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 65px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="#overview" class="logo">
+            Let's Code It <span>Mayuresh.</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="#overview">Overview</a>
+            <a href="#roadmap">SQL Roadmap</a>
+            <a href="#bonus">Bonus Resources</a>
+            <a href="../index.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i> Portfolio
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero" id="overview">
+        <div class="container hero-content">
+
+            <div class="hero-tag">
+                <i class="fa-solid fa-database"></i>
+                SQL LEARNING SERIES
+            </div>
+
+            <h1>
+                SQL in <span>10 Days.</span>
+            </h1>
+
+            <p>
+                Your structured learning companion to understanding SQL.
+                Explore database fundamentals, practice essential SQL commands,
+                and build a Student Management System from scratch.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#roadmap" class="primary-btn">
+                    Explore Notes <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <a href="#bonus" class="secondary-btn">
+                    Bonus Resources <i class="fa-solid fa-book-open"></i>
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- OVERVIEW -->
+    <section class="section">
+        <div class="container">
+
+            <div class="section-heading">
+                <span class="section-label">Start Learning</span>
+                <h2>Your SQL Learning Path</h2>
+                <p>Everything is organized to help you learn step by step.</p>
+            </div>
+
+            <div class="overview-grid">
+
+                <div class="overview-card">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <h3>10-Day Roadmap</h3>
+                    <p>Follow ten structured lessons, from database basics to a practical SQL project.</p>
+                </div>
+
+                <div class="overview-card">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <h3>PDF Notes</h3>
+                    <p>Access individual PDF notes for each topic and keep your learning organized.</p>
+                </div>
+
+                <div class="overview-card">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <h3>Revision Material</h3>
+                    <p>Use the complete field manual and quick revision sheet to reinforce your learning.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SQL ROADMAP -->
+    <section class="section" id="roadmap">
+        <div class="container">
+
+            <div class="section-heading">
+                <span class="section-label">The Curriculum</span>
+                <h2>SQL in 10 Days</h2>
+                <p>Choose a lesson to access its PDF notes.</p>
+            </div>
+
+            <div class="notes-grid">
+
+                <!-- DAY 01 -->
+                <article class="note-card">
+                    <span class="day-label">DAY 01</span>
+                    <div class="note-icon"><i class="fa-solid fa-database"></i></div>
+                    <h3>Database Foundations</h3>
+                    <p>Understand databases, DBMS, relational databases, tables, records, fields, and the fundamentals of SQL.</p>
+                    <a href="assets/Notes/Sql/SQL_Day_01_Notes.pdf" class="download-btn" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-file-pdf"></i> View PDF
+                    </a>
+                </article>
+
+                <!-- DAY 02 -->
+                <article class="note-card">
+                    <span class="day-label">DAY 02</span>
+                    <div class="note-icon"><i class="fa-solid fa-table"></i></div>
+                    <h3>SQL Syntax & CREATE TABLE</h3>
+                    <p>Learn basic SQL syntax, data types, constraints, and how to create structured database tables.</p>
+                    <a href="assets/Notes/Sql/SQL_Day_02_Notes.pdf" class="download-btn" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-file-pdf"></i> View PDF
+                    </a>
+                </article>
+
+                <!-- DAY 03 -->
+                <article class="note-card">
+                    <span class="day-label">DAY 03</span>
+                    <div class="note-icon"><i class="fa-solid fa-list"></i></div>
+                    <h3>SELECT, FROM & DISTINCT</h3>
+                    <p>Retrieve information from tables, select specific columns, and eliminate duplicate results.</p>
+                    <a href="assets/Notes/Sql/SQL_Day_03_Notes.pdf" class="download-btn" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-file-pdf"></i> View PDF
+                    </a>
+                </article>
+
+                <!-- DAY 04 -->
+                <article class="note-card">
+                    <span class="day-label">DAY 04</span>
+                    <div class="note-icon"><i class="fa-solid fa-filter"></i></div>
+                    <h3>WHERE & Filtering Operators</h3>
+                    <p>Filter records using conditions and operators to retrieve only the data you need.</p>
+                    <a href="assets/Notes/Sql/SQL_Day_04_Notes.pdf" class="download-btn" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-file-pdf"></i> View PDF
+                    </a>
+                </article>
+
+                <!-- DAY 05 -->
+                <article class="note-card">
+                    <span class="day-label">DAY 05</span>
+                    <div class="note-icon"><i class="fa-solid fa-arrow-down-wide-short"></i></div>
+                    <h3>ORDER BY, ASC, DESC & LIMIT</h3>
+                    <p>Sort query results in ascending or descending order and control the number of returned records.</p>
+                    <a href="assets/Notes/Sql/SQL_Day_05_Notes.pdf" class="download-btn" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-file-pdf"></i> View PDF
+                    </a>
+                </article>
+
+                <!-- DAY 06 -->
+                <article class="note-card">
+                    <span class="day-label">DAY 06</span>
+                    <div class="note-icon"><i class="fa-solid fa-calculator"></i></div>
+                    <h3>Aggregate Functions</h3>
+                    <p>Work with COUNT, SUM, AVG, MIN, and MAX to calculate useful summaries from your data.</p>
+                    <a href="assets/Notes/Sql/SQL_Day_06_Notes.pdf" class="download-btn" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-file-pdf"></i> View PDF
+                    </a>
+                </article>
+
+                <!-- DAY 07 -->
+                <article class="note-card">
+                    <span class="day-label">DAY 07</span>
+                    <div class="note-icon"><i class="fa-solid fa-layer-group"></i></div>
+                    <h3>GROUP BY & HAVING</h3>
+                    <p>Group records, perform calculations on groups, and filter grouped results using HAVING.</p>
+                    <a href="assets/Notes/Sql/SQL_Day_07_Notes.pdf" class="download-btn" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-file-pdf"></i> View PDF
+                    </a>
+                </article>
+
+                <!-- DAY 08 -->
+                <article class="note-card">
+                    <span class="day-label">DAY 08</span>
+                    <div class="note-icon"><i class="fa-solid fa-link"></i></div>
+                    <h3>INNER JOIN & LEFT JOIN</h3>
+                    <p>Combine related data from multiple tables and understand how SQL joins work.</p>
+                    <a href="assets/Notes/Sql/SQL_Day_08_Notes.pdf" class="download-btn" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-file-pdf"></i> View PDF
+                    </a>
+                </article>
+
+                <!-- DAY 09 -->
+                <article class="note-card">
+                    <span class="day-label">DAY 09</span>
+                    <div class="note-icon"><i class="fa-solid fa-pen-to-square"></i></div>
+                    <h3>INSERT, UPDATE & DELETE</h3>
+                    <p>Learn how to add new records, modify existing information, and delete records from tables.</p>
+                    <a href="assets/Notes/Sql/SQL_Day_09_Notes.pdf" class="download-btn" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-file-pdf"></i> View PDF
+                    </a>
+                </article>
+
+                <!-- DAY 10 -->
+                <article class="note-card">
+                    <span class="day-label">DAY 10</span>
+                    <div class="note-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                    <h3>Student Management System</h3>
+                    <p>Apply your SQL knowledge in a practical project by building a student management database.</p>
+                    <a href="assets/Notes/Sql/SQL_Day_10_Notes.pdf" class="download-btn" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-file-pdf"></i> View PDF
+                    </a>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- BONUS RESOURCES -->
+    <section class="section bonus-section" id="bonus">
+        <div class="container">
+
+            <div class="section-heading">
+                <span class="section-label">Extra Learning Material</span>
+                <h2>Bonus Resources</h2>
+                <p>Two additional resources to help you revise and strengthen your SQL knowledge.</p>
+            </div>
+
+            <div class="notes-grid">
+
+                <!-- COMPLETE FIELD MANUAL -->
+                <article class="note-card featured-card">
+                    <span class="day-label">COMPLETE GUIDE</span>
+                    <div class="note-icon"><i class="fa-solid fa-book-open"></i></div>
+                    <h3>SQL in 10 Days — Complete Field Manual</h3>
+                    <p>A combined learning resource covering the complete ten-day SQL journey in one convenient PDF.</p>
+                    <a href="assets/Notes/Sql/SQL_in_10_Days_Complete_Notes.pdf" class="download-btn" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-file-pdf"></i> View PDF
+                    </a>
+                </article>
+
+                <!-- CHEAT SHEET -->
+                <article class="note-card featured-card">
+                    <span class="day-label">QUICK REVISION</span>
+                    <div class="note-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <h3>SQL Quick Revision Cheat Sheet</h3>
+                    <p>A quick-reference resource for revisiting important SQL commands, concepts, and syntax.</p>
+                    <a href="assets/Notes/Sql/SQL_Quick_Revision_Cheat_Sheet.pdf" class="download-btn" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-file-pdf"></i> View PDF
+                    </a>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>Made with <span>♥</span> by Let's Code It Mayuresh.</p>
+        <p>Keep Learning. Keep Building.</p>
+    </footer>
+
+</body>
+</html>
